@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Scadenzario offline in un solo file HTML: scadenze, promemoria via email, export JSON e copia portatile.">
+  <link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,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">
+  <title>Scadenzario</title>
+  <meta name="scadenzario-archive-id" content="">
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --muted:#9aa4b2;
+      --accent:#ffd166;
+      --accent-2:#06d6a0;
+      --glass: rgba(255,255,255,0.03);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;min-height:100vh;background:linear-gradient(180deg,var(--bg) 0%, #081018 100%);
+      color:#e6eef6;padding:28px;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+    }
+    .wrap{max-width:980px;margin:0 auto;}
+    header{display:flex;align-items:center;gap:16px;margin-bottom:18px;}
+    header img{width:44px;height:44px;flex-shrink:0}
+    h1{font-size:20px;margin:0;letter-spacing:0.4px}
+    p.lead{margin:4px 0 0;color:var(--muted);font-size:13px}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));border-radius:12px;padding:16px;box-shadow:0 4px 18px rgba(2,6,23,0.6);border:1px solid rgba(255,255,255,0.03);}
+    form.controls{display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1fr auto;gap:10px;align-items:end;margin-bottom:12px;}
+    label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}
+    input[type="text"],select,input[type="date"],input[type="number"]{width:100%;padding:8px 10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:var(--glass);color:inherit;font-size:14px;}
+    .btn{padding:10px 14px;border-radius:10px;cursor:pointer;border:0;font-weight:600;background:linear-gradient(90deg,var(--accent),#ffb703);color:#021018;}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--muted);}
+    table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px;}
+    thead th{text-align:left;font-size:12px;color:var(--muted);padding:10px 8px;border-bottom:1px dashed rgba(255,255,255,0.03);}
+    tbody td{padding:10px 8px;border-bottom:1px solid rgba(255,255,255,0.02);}
+    tbody tr:hover{background:rgba(255,255,255,0.01)}
+    .muted{color:var(--muted);font-size:13px}
+    .actions{display:flex;gap:8px}
+    .small{font-size:13px;padding:8px 10px}
+    .soon{background:linear-gradient(90deg,#2b2f7a22,#ffd16622);border-left:4px solid var(--accent);}
+    .overdue{background:linear-gradient(90deg,#7a2b2b22,#ff6b6b22);border-left:4px solid #ff6b6b}
+    .mail-link{color:var(--accent-2);text-decoration:none;font-weight:600;}
+    .editing-banner{display:none;margin:0 0 10px;padding:8px 12px;border-radius:8px;background:rgba(255,209,102,0.1);border:1px solid rgba(255,209,102,0.3);color:var(--accent);font-size:13px;}
+    @media(max-width:840px){form.controls{grid-template-columns:1fr;}header{flex-direction:column;align-items:flex-start;gap:6px}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <img src="data:image/png;base64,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" alt="">
+      <div>
+        <h1>Scadenzario: registro delle scadenze</h1>
+        <p class="lead">Mese, causale, importo, data di scadenza, promemoria e invio email manuale tramite il programma di posta predefinito.</p>
+      </div>
+    </header>
+
+    <section class="card">
+      <h2 style="font-size:14px;margin:0 0 10px 0;color:var(--muted)" id="formTitle">Aggiungi una scadenza</h2>
+      <div class="editing-banner" id="editBanner">Stai modificando una scadenza. La voce originale resta al suo posto finché non premi "Salva modifica".</div>
+      <form class="controls" id="form">
+        <div>
+          <label for="mese">Mese</label>
+          <select id="mese" required>
+            <option value="">Seleziona mese</option>
+            <option>Gennaio</option><option>Febbraio</option><option>Marzo</option><option>Aprile</option>
+            <option>Maggio</option><option>Giugno</option><option>Luglio</option><option>Agosto</option>
+            <option>Settembre</option><option>Ottobre</option><option>Novembre</option><option>Dicembre</option>
+          </select>
+        </div>
+        <div>
+          <label for="causale">Causale</label>
+          <input id="causale" type="text" placeholder="Esempio: Bolletta luce" required>
+        </div>
+        <div>
+          <label for="importo">Importo (€)</label>
+          <input id="importo" type="number" step="0.01" placeholder="0.00" required>
+        </div>
+        <div>
+          <label for="scadenza">Data scadenza</label>
+          <input id="scadenza" type="date" required>
+        </div>
+        <div>
+          <label for="promemoria">Data invio promemoria</label>
+          <input id="promemoria" type="date" required>
+        </div>
+        <div>
+          <label for="email">Email destinatari (separa con virgole)</label>
+          <input id="email" type="text" placeholder="esempio@mail.com, altro@mail.com" required>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="btn" id="add">Aggiungi</button>
+          <button type="button" class="btn ghost" id="cancelEdit" style="display:none">Annulla</button>
+          <button type="button" class="btn ghost" id="clear">Azzera tutto</button>
+        </div>
+      </form>
+
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px;">
+        <button type="button" class="btn ghost small" id="exportJson">Esporta JSON</button>
+        <button type="button" class="btn ghost small" id="importJson">Importa JSON</button>
+        <button type="button" class="btn small" id="makePortable">Crea HTML con dati incorporati</button>
+        <input type="file" id="jsonFile" accept=".json,application/json" style="display:none">
+      </div>
+      <p class="muted" style="margin:6px 0 0;">Esporta o importa l'archivio JSON, oppure crea una copia HTML autonoma con le scadenze già incluse. I dati restano solo nel tuo browser.</p>
+
+      <div style="margin-top:12px;overflow:auto;">
+        <table id="tbl">
+          <thead>
+            <tr>
+              <th>Mese</th><th>Causale</th><th>Importo (€)</th><th>Data scadenza</th><th>Data promemoria</th><th>Email</th><th>Azioni</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script id="embedded-data" type="application/json">[]</script>
+  <script>
+    (function(){
+      const STORAGE_KEY='scadenzario_mail_multi_v1';
+      const form=document.getElementById('form');
+      const tbody=document.querySelector('#tbl tbody');
+      const addBtn=document.getElementById('add');
+      const cancelBtn=document.getElementById('cancelEdit');
+      const banner=document.getElementById('editBanner');
+      const formTitle=document.getElementById('formTitle');
+      const embeddedNode=document.getElementById('embedded-data');
+      const archiveMeta=document.querySelector('meta[name="scadenzario-archive-id"]');
+      const embeddedItems=JSON.parse(embeddedNode.textContent || '[]');
+      const archiveId=archiveMeta ? archiveMeta.content : '';
+      const importedKey=STORAGE_KEY+'_embedded_imported';
+      let items=[];
+      let editIdx=null;
+
+      function validateItems(data){
+        if(!Array.isArray(data)) throw new Error('Il file non contiene un archivio valido.');
+        return data.map(it=>{
+          if(!it || typeof it!=='object') throw new Error('Una scadenza non è valida.');
+          const fields=['mese','causale','importo','scadenza','promemoria','email'];
+          fields.forEach(k=>{if(typeof it[k]!=='string') throw new Error('Archivio incompleto o non valido.');});
+          return {mese:it.mese,causale:it.causale,importo:it.importo,scadenza:it.scadenza,promemoria:it.promemoria,email:it.email};
+        });
+      }
+
+      // La prima apertura di una copia portatile importa i suoi dati locali.
+      // Le aperture successive rispettano le modifiche salvate in quel browser.
+      try {
+        const alreadyImported=archiveId && localStorage.getItem(importedKey)===archiveId;
+        if(archiveId && !alreadyImported){
+          items=validateItems(embeddedItems);
+          localStorage.setItem(STORAGE_KEY,JSON.stringify(items));
+          localStorage.setItem(importedKey,archiveId);
+        } else {
+          items=JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]');
+          if(!Array.isArray(items)) items=[];
+        }
+      } catch(err) {
+        items=Array.isArray(embeddedItems) ? embeddedItems : [];
+      }
+
+      function fmtDate(d){if(!d)return'-';const dt=new Date(d+'T00:00:00');return dt.toLocaleDateString('it-IT');}
+      function fmtEuro(v){return parseFloat(v).toFixed(2).replace('.',',');}
+      function escapeHtml(str){return(String(str)).replace(/[&<>"']/g,s=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));}
+      function save(){
+        try{localStorage.setItem(STORAGE_KEY,JSON.stringify(items));}
+        catch(err){alert('Impossibile salvare nel browser: '+err.message);}
+        render();
+      }
+      function dateStamp(){
+        const d=new Date();
+        return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+      }
+      function downloadFile(name,content,type){
+        const blob=new Blob([content],{type});
+        const url=URL.createObjectURL(blob);
+        const a=document.createElement('a');
+        a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
+        setTimeout(()=>URL.revokeObjectURL(url),1000);
+      }
+
+      function setEditMode(idx){
+        editIdx=idx;
+        const on=idx!==null;
+        addBtn.textContent=on?'Salva modifica':'Aggiungi';
+        cancelBtn.style.display=on?'':'none';
+        banner.style.display=on?'block':'none';
+        formTitle.textContent=on?'Modifica scadenza':'Aggiungi una scadenza';
+      }
+
+      function render(){
+        tbody.innerHTML='';
+        if(items.length===0){tbody.innerHTML='<tr><td colspan="7" class="muted">Nessuna scadenza.</td></tr>';return;}
+        const oggiStr=dateStamp();
+        items.forEach((it,idx)=>{
+          const tr=document.createElement('tr');
+          const scad=new Date(it.scadenza+'T00:00:00');
+          const oggi=new Date();oggi.setHours(0,0,0,0);
+          const diffDays=Math.ceil((scad-oggi)/(1000*60*60*24));
+          if(diffDays<0)tr.classList.add('overdue');else if(diffDays<=7)tr.classList.add('soon');
+
+          let mailCell='';
+          const emailList=(it.email||'').split(',').map(e=>e.trim()).filter(Boolean);
+          const emailDisplay=emailList.join(', ');
+
+          // Il link compare dal giorno del promemoria fino al giorno di scadenza compreso.
+          if(it.promemoria<=oggiStr && it.scadenza>=oggiStr){
+            const subj=encodeURIComponent(`Promemoria scadenza: ${it.causale}`);
+            const body=encodeURIComponent(`Gentile destinatario,\n\nTi ricordiamo la scadenza di ${it.causale} del ${fmtDate(it.scadenza)}.\nImporto: €${fmtEuro(it.importo)}.\n\nSaluti,\nIl tuo Scadenzario.`);
+            const mailto=`mailto:${emailList.join(',')}?subject=${subj}&body=${body}`;
+            mailCell=`<a class="mail-link" href="${mailto}">Invia ora</a><br><span class="muted">${escapeHtml(emailDisplay)}</span>`;
+          } else {
+            mailCell=`<span class="muted">${escapeHtml(emailDisplay)}</span>`;
+          }
+
+          tr.innerHTML=`<td>${escapeHtml(it.mese)}</td><td>${escapeHtml(it.causale)}</td><td style='text-align:right'>${fmtEuro(it.importo)}</td><td>${fmtDate(it.scadenza)}</td><td>${fmtDate(it.promemoria)}</td><td>${mailCell}</td><td class='actions'><button class='small' data-idx='${idx}' data-act='edit'>Modifica</button><button class='small' data-idx='${idx}' data-act='del'>Elimina</button></td>`;
+          tbody.appendChild(tr);
+        });
+      }
+
+      form.addEventListener('submit',e=>{
+        e.preventDefault();
+        const mese=form.mese.value.trim(),causale=form.causale.value.trim(),importo=form.importo.value.trim(),scadenza=form.scadenza.value,promemoria=form.promemoria.value,email=form.email.value.trim();
+        if(!mese||!causale||!importo||!scadenza||!promemoria||!email)return alert('Compila tutti i campi.');
+        const nuova={mese,causale,importo,scadenza,promemoria,email};
+        if(editIdx!==null && items[editIdx]) items[editIdx]=nuova; else items.push(nuova);
+        setEditMode(null);
+        save();form.reset();
+      });
+
+      cancelBtn.addEventListener('click',()=>{setEditMode(null);form.reset();});
+
+      tbody.addEventListener('click',e=>{
+        const btn=e.target.closest('button');if(!btn)return;
+        const idx=Number(btn.dataset.idx),act=btn.dataset.act;
+        if(act==='del'){
+          if(confirm('Eliminare questa scadenza?')){
+            items.splice(idx,1);
+            if(editIdx!==null){
+              if(editIdx===idx){setEditMode(null);form.reset();}
+              else if(idx<editIdx){editIdx--;}
+            }
+            save();
+          }
+        } else if(act==='edit'){
+          const it=items[idx];
+          form.mese.value=it.mese;form.causale.value=it.causale;form.importo.value=it.importo;form.scadenza.value=it.scadenza;form.promemoria.value=it.promemoria;form.email.value=it.email;
+          setEditMode(idx);
+          form.scrollIntoView({behavior:'smooth',block:'center'});
+        }
+      });
+
+      document.getElementById('clear').addEventListener('click',()=>{
+        if(confirm('Azzerare tutte le scadenze? L\'operazione non si può annullare.')){items=[];setEditMode(null);form.reset();save();}
+      });
+
+      document.getElementById('exportJson').addEventListener('click',()=>{
+        const payload={app:'Scadenzario',version:1,exportedAt:new Date().toISOString(),items};
+        downloadFile('scadenzario_'+dateStamp()+'.json',JSON.stringify(payload,null,2),'application/json;charset=utf-8');
+      });
+
+      const jsonFile=document.getElementById('jsonFile');
+      document.getElementById('importJson').addEventListener('click',()=>jsonFile.click());
+      jsonFile.addEventListener('change',async()=>{
+        const file=jsonFile.files[0];if(!file)return;
+        try{
+          const data=JSON.parse(await file.text());
+          const imported=validateItems(Array.isArray(data)?data:data.items);
+          if(!confirm('Importare '+imported.length+' scadenze? I dati attualmente presenti saranno sostituiti.'))return;
+          items=imported;setEditMode(null);form.reset();save();
+          alert('Archivio importato correttamente.');
+        }catch(err){alert('Impossibile importare il file: '+err.message);}
+        finally{jsonFile.value='';}
+      });
+
+      document.getElementById('makePortable').addEventListener('click',()=>{
+        try{
+          const copy=document.documentElement.cloneNode(true);
+          const dataNode=copy.querySelector('#embedded-data');
+          const meta=copy.querySelector('meta[name="scadenzario-archive-id"]');
+          const newArchiveId='archivio-'+Date.now()+'-'+Math.random().toString(36).slice(2,10);
+          dataNode.textContent=JSON.stringify(items).replace(/</g,'\\u003c');
+          meta.setAttribute('content',newArchiveId);
+          // Ripristina l'interfaccia al suo stato iniziale nella copia
+          copy.querySelector('#add').textContent='Aggiungi';
+          copy.querySelector('#cancelEdit').style.display='none';
+          copy.querySelector('#editBanner').style.display='none';
+          copy.querySelector('#formTitle').textContent='Aggiungi una scadenza';
+          copy.querySelector('#tbl tbody').innerHTML='';
+          const output='<!doctype html>\n'+copy.outerHTML;
+          downloadFile('Scadenzario_portatile_'+dateStamp()+'.html',output,'text/html;charset=utf-8');
+          alert('Copia HTML creata. Il nuovo file contiene le scadenze attuali.');
+        }catch(err){alert('Non è stato possibile creare la copia HTML: '+err.message);}
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
